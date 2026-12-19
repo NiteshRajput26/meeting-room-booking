@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Room Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Meeting Room Booking</h1>
+    <p>Manage your meeting rooms and reservations</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Book a Meeting Room</h2>
+
+      <form id="bookingForm">
+        <input id="title" placeholder="Meeting title" required maxlength="100">
+        <input id="organizerEmail" type="email" placeholder="Organizer email" required>
+        <input id="attendees" type="number" placeholder="Attendees" min="1" required>
+        <select id="roomId" required>
+          <option value="">Select a room</option>
+        </select>
+        <label>Start time (UTC)</label>
+        <input id="startTime" type="datetime-local" required>
+        <label>End time (UTC)</label>
+        <input id="endTime" type="datetime-local" required>
+        <button type="submit">Create Booking</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Rooms</h2>
+      <div id="rooms"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Bookings</h2>
+      <input type="date" id="bookingDate">
+      <div id="bookings"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
